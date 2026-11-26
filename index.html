@@ -316,6 +316,7 @@
       done(data);
     };
     window[cb] = end;
+    el.charset = "EUC-KR";   // EasyCardK 응답은 EUC-KR (charset 헤더가 없어 지정하지 않으면 페이지 인코딩 UTF-8로 읽혀 한글이 깨짐)
     el.onerror = function () { end({ SUC: "01", MSG: "EasyCardK에 연결할 수 없습니다. 실행 여부와 주소를 확인하세요." }); };
     el.src = $("url").value.trim().replace(/\/+$/, "") + "/?callback=" + cb + "&REQ=" + encodeURIComponent(encodeURI(req));
     document.body.appendChild(el);
