@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="EUC-KR">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EasyCardK Call Demo</title>
+<style>
+  :root {
+    --bg: #f4f5f7; --card: #fff; --line: #e3e5e9; --text: #1d2129; --sub: #6b7280;
+    --primary: #2f6fed; --primary-d: #1f57c9; --ok: #12805c; --ng: #d1343b; --radius: 10px;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+         font: 14px/1.5 "Pretendard", "Malgun Gothic", "맑은 고딕", sans-serif; }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 32px 20px 60px; }
+  header { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 20px; }
+  h1 { font-size: 22px; margin: 0; letter-spacing: -0.3px; }
+  header p { margin: 2px 0 0; color: var(--sub); font-size: 13px; }
+  .url { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--sub); }
+  .url input { width: 200px; }
+
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; margin-bottom: 16px; }
+  .card h2 { font-size: 15px; margin: 0 0 14px; }
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .grid.wide { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 10px 12px; }
+  @media (max-width: 720px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+  .span2 { grid-column: span 2; }
+
+  label { display: flex; flex-direction: column; gap: 5px; font-size: 12px; color: var(--sub); }
+  label em { font-style: normal; color: #a0a6b0; margin-right: 3px; }
+  input, select, textarea { font: inherit; color: var(--text); background: #fff; width: 100%;
+         border: 1px solid #d5d8de; border-radius: 7px; padding: 8px 10px; outline: none; transition: border-color .15s, box-shadow .15s; }
+  .grid.wide input { padding: 6px 8px; font-size: 13px; }
+  input:focus, select:focus, textarea:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(47,111,237,.15); }
+  input.amount { font-size: 18px; font-weight: 600; text-align: right; }
+  .row { display: flex; gap: 8px; }
+
+  details summary { cursor: pointer; font-size: 13px; color: var(--sub); user-select: none; }
+  details[open] summary { margin-bottom: 14px; }
+
+  textarea { font-family: Consolas, "D2Coding", monospace; font-size: 13px; min-height: 58px; resize: vertical; word-break: break-all; }
+  .actions { display: flex; gap: 8px; margin-top: 12px; align-items: center; }
+  .actions .grow { flex: 1; color: var(--sub); font-size: 12px; }
+  button { font: inherit; border-radius: 7px; padding: 9px 18px; cursor: pointer; border: 1px solid #d5d8de; background: #fff; color: var(--text); }
+  button:hover { background: #f7f8fa; }
+  button.primary { background: var(--primary); border-color: var(--primary); color: #fff; font-weight: 600; }
+  button.primary:hover { background: var(--primary-d); }
+  button:disabled { opacity: .55; cursor: default; }
+
+  .status { border-radius: 8px; padding: 12px 14px; font-weight: 600; }
+  .status.idle { background: #f4f5f7; color: var(--sub); font-weight: normal; }
+  .status.wait { background: #eef3fe; color: var(--primary); }
+  .status.ok { background: #e8f6f0; color: var(--ok); }
+  .status.ng { background: #fdeeee; color: var(--ng); }
+  .summary { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px; margin-top: 14px; }
+  .summary div { background: #f8f9fb; border-radius: 8px; padding: 10px 12px; }
+  .summary span { display: block; font-size: 12px; color: var(--sub); }
+  .summary b { font-size: 15px; word-break: break-all; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  td { border-bottom: 1px solid var(--line); padding: 6px 4px; word-break: break-all; vertical-align: top; }
+  td:first-child { width: 70px; color: var(--sub); font-family: Consolas, monospace; }
+  .hidden { display: none !important; }
+
+  /* polish */
+  body { background: linear-gradient(180deg, #eef2fb 0, var(--bg) 280px) no-repeat, var(--bg); }
+  .wrap { max-width: 1120px; }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .logo { width: 40px; height: 40px; border-radius: 11px; background: linear-gradient(135deg, #2f6fed, #6a4cf5);
+          display: grid; place-items: center; box-shadow: 0 6px 16px rgba(47,111,237,.3); }
+  .logo svg { width: 22px; height: 22px; }
+  .url { background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 4px 4px 4px 14px; }
+  .url input { border: 0; box-shadow: none !important; padding: 6px 10px; background: #f4f6fa; border-radius: 999px; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: #c3c8d1; }
+  .dot.ok { background: #19b07a; } .dot.ng { background: var(--ng); }
+  .card { box-shadow: 0 1px 2px rgba(16,24,40,.04), 0 4px 16px rgba(16,24,40,.04); border-color: #e8eaee; border-radius: 14px; padding: 22px; }
+  .card h2 { display: flex; align-items: center; gap: 8px; font-size: 14px; letter-spacing: -.2px; }
+  .card h2 .step { width: 22px; height: 22px; border-radius: 50%; background: #eef3fe; color: var(--primary); font-size: 12px; display: grid; place-items: center; }
+  label em { display: inline-block; min-width: 20px; padding: 0 5px; margin-right: 5px; border-radius: 4px; background: #f1f3f6; color: #8a909a; font-size: 11px; text-align: center; line-height: 17px; }
+  .layout { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+  .side { position: sticky; top: 16px; }
+  @media (max-width: 900px) { .layout { grid-template-columns: 1fr; } .side { position: static; } }
+  .grid { grid-template-columns: repeat(2, 1fr); }
+  .money { position: relative; }
+  .money input { padding-right: 34px; font-size: 22px; letter-spacing: -.3px; height: 46px; }
+  .money::after { content: "원"; position: absolute; right: 12px; top: 50%; transform: translateY(-50%); color: var(--sub); font-size: 14px; }
+  textarea { background: #0f172a; color: #cbd5e1; border-color: #0f172a; border-radius: 10px; padding: 12px 14px; min-height: 84px; line-height: 1.6; }
+  textarea:focus { border-color: var(--primary); }
+  button.primary { width: 100%; padding: 12px; font-size: 15px; border-radius: 10px; margin-top: 12px; box-shadow: 0 4px 12px rgba(47,111,237,.25); }
+  .hint { margin: 8px 0 0; font-size: 12px; color: var(--sub); }
+  .status { display: flex; align-items: center; gap: 10px; border-radius: 10px; }
+  .status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; flex: none; }
+  .status.wait::before { animation: pulse 1s infinite; }
+  @keyframes pulse { 50% { opacity: .2; } }
+  .summary { grid-template-columns: repeat(2, 1fr); }
+  .summary div { border: 1px solid #eef0f3; background: #fafbfc; }
+  details > summary { list-style: none; display: flex; align-items: center; gap: 6px; }
+  details > summary::-webkit-details-marker { display: none; }
+  details > summary::before { content: "\203A"; display: inline-block; transition: transform .15s; font-size: 16px; line-height: 1; }
+  details[open] > summary::before { transform: rotate(90deg); }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="brand">
+      <div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg></div>
+      <div>
+        <h1>EasyCardK Call Demo</h1>
+        <p>웹에서 EasyCardK로 승인 요청을 보내고 응답을 확인합니다.</p>
+      </div>
+    </div>
+    <div class="url"><span class="dot" id="dot"></span>EasyCardK <input id="url" value="http://127.0.0.1:8090"></div>
+  </header>
+
+  <div class="layout">
+  <div>
+  <!-- 거래 정보 -->
+  <section class="card">
+    <h2><span class="step">1</span>거래 정보</h2>
+    <div class="grid">
+      <label><span><em>1</em>전문구분</span>
+        <div class="row">
+          <select id="cmd">
+            <optgroup label="신용">
+              <option value="D1">D1 신용승인</option>
+              <option value="D2">D2 취소 (VAN 거래일련번호)</option>
+              <option value="D4">D4 신용취소</option>
+            </optgroup>
+            <optgroup label="현금영수증">
+              <option value="B1">B1 현금승인 (공제)</option>
+              <option value="B2">B2 현금취소 (공제)</option>
+              <option value="B3">B3 현금 자진발급</option>
+              <option value="B4">B4 현금 자진발급 취소</option>
+              <option value="51">51 현금승인 (비공제)</option>
+              <option value="52">52 현금취소 (비공제)</option>
+            </optgroup>
+            <optgroup label="은련 · 현금IC · 수표">
+              <option value="U1">U1 은련승인</option>
+              <option value="U4">U4 은련취소</option>
+              <option value="J1">J1 현금IC 승인</option>
+              <option value="J4">J4 현금IC 취소</option>
+              <option value="J9">J9 현금IC 잔액조회</option>
+              <option value="C1">C1 수표조회</option>
+            </optgroup>
+            <optgroup label="포인트 · 페이백">
+              <option value="M1">M1 포인트</option>
+              <option value="M2">M2 포인트</option>
+              <option value="M3">M3 포인트 사용</option>
+              <option value="M4">M4 포인트 사용취소</option>
+              <option value="M5">M5 포인트</option>
+              <option value="M6">M6 포인트</option>
+              <option value="M8">M8 포인트 조회</option>
+              <option value="P1">P1 삼성 페이백 사용</option>
+              <option value="P4">P4 삼성 페이백 취소</option>
+              <option value="P8">P8 삼성 페이백 조회</option>
+            </optgroup>
+            <optgroup label="선불">
+              <option value="S1">S1 선불 구매</option>
+              <option value="S2">S2 선불 구매 취소</option>
+              <option value="S8">S8 선불 잔액 조회</option>
+              <option value="S7">S7 선불 잔액 환불</option>
+              <option value="SA">SA 선불 충전 (현금)</option>
+              <option value="SH">SH 선불 충전 취소 (현금)</option>
+              <option value="SC">SC 선불 충전 (신용)</option>
+              <option value="SI">SI 선불 충전 취소 (신용)</option>
+            </optgroup>
+            <optgroup label="간편결제 · 토큰 · TRS · 인증">
+              <option value="A4">A4 알리페이 취소</option>
+              <option value="Z2">Z2 제로페이 취소</option>
+              <option value="TR">TR 토큰 등록</option>
+              <option value="TD">TD 토큰 삭제</option>
+              <option value="T1">T1 TRS 승인</option>
+              <option value="T2">T2 TRS 취소</option>
+              <option value="T8">T8 사전면세 한도조회</option>
+              <option value="DA">DA 구인증 + 신용승인</option>
+              <option value="JB">JB 삼성 SFC 인증</option>
+              <option value="A5">A5 통신사 PASS 인증</option>
+            </optgroup>
+            <option value="*">직접 입력</option>
+          </select>
+          <input id="cmdCustom" class="hidden" maxlength="2" placeholder="코드" style="width:80px; flex:none">
+        </div>
+      </label>
+      <label><span><em>3</em>금액</span><div class="money"><input id="f3" class="amount" value="1004" inputmode="numeric"></div></label>
+      <label><span><em>4</em>할부</span>
+        <select id="f4">
+          <option value="00">일시불</option>
+          <option value="02">2개월</option><option value="03">3개월</option><option value="04">4개월</option>
+          <option value="05">5개월</option><option value="06">6개월</option><option value="07">7개월</option>
+          <option value="08">8개월</option><option value="09">9개월</option><option value="10">10개월</option>
+          <option value="11">11개월</option><option value="12">12개월</option>
+        </select>
+      </label>
+      <label><span><em>13</em>부가세</span>
+        <select id="f13">
+          <option value="A">자동계산 (A)</option>
+          <option value="F">면세 (F)</option>
+          <option value="">기본 10%</option>
+        </select>
+      </label>
+      <label><span><em>12</em>타임아웃 (초)</span><input id="f12" value="30" inputmode="numeric"></label>
+      <label><span><em>2</em>현금영수증 용도</span>
+        <select id="f2">
+          <option value="">-</option>
+          <option value="00">개인 (00)</option>
+          <option value="01">사업자 (01)</option>
+        </select>
+      </label>
+    </div>
+
+    <div id="cancelBox" class="grid hidden" style="margin-top:14px; padding-top:14px; border-top:1px dashed var(--line)">
+      <label><span><em>5</em>원승인일자 (YYMMDD)</span><input id="f5" maxlength="6" inputmode="numeric"></label>
+      <label><span><em>6</em>원승인번호</span><input id="f6"></label>
+      <label><span><em>20</em>거래고유번호</span><input id="f20" placeholder="카드 없이 취소 시"></label>
+    </div>
+  </section>
+
+  <!-- 상세 필드 -->
+  <section class="card">
+    <details>
+      <summary>상세 필드 <span style="color:#a0a6b0">· 필요할 때만 입력</span></summary>
+      <div class="grid wide" id="extra"></div>
+    </details>
+  </section>
+
+  </div>
+  <div class="side">
+  <!-- 요청전문 -->
+  <section class="card">
+    <h2><span class="step">2</span>요청전문</h2>
+    <textarea id="req" spellcheck="false"></textarea>
+    <p class="hint">입력값을 바꾸면 자동으로 만들어지며, 직접 고친 내용 그대로 보낼 수도 있습니다.</p>
+    <button id="btnSend" class="primary">요청 보내기</button>
+  </section>
+
+  <!-- 응답 -->
+  <section class="card">
+    <h2><span class="step">3</span>응답</h2>
+    <div id="status" class="status idle">아직 요청하지 않았습니다.</div>
+    <div id="summary" class="summary hidden"></div>
+    <div class="actions hidden" id="cancelAct">
+      <span class="grow">응답값으로 취소 전문을 채웁니다.</span>
+      <button id="btnCancel">이 거래 취소 준비</button>
+    </div>
+    <details id="rawBox" class="hidden" style="margin-top:14px">
+      <summary>전체 응답</summary>
+      <table id="raw"></table>
+    </details>
+  </section>
+  </div>
+  </div>
+
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+
+  // 상세 필드 (2~6, 12, 13, 20 은 위쪽 화면에서 입력, 25 서명은 사용하지 않음)
+  var EXTRA = [
+    [7, "상품코드"], [8, "임시판매번호"], [9, "웹전송메시지"], [10, "이지카드옵션"], [11, "TID"],
+    [14, "추가필드"], [15, "수신핸들값"], [16, "단말기구분"], [17, "할인/적립구분"], [18, "비밀번호"],
+    [19, "거래확장옵션"], [21, "동글Flag"], [22, "바코드"], [23, "봉사료"], [24, "문자셋"],
+    [26, "VAN"], [27, "카드번호"], [28, "유효기간"], [29, "승인방법구분"], [30, "화면표시"],
+    [31, "보너스승인번호"], [32, "정유"], [33, "토큰"], [34, "화면문구"], [35, "보너스WCC"],
+    [36, "보너스번호"], [37, "동글로그온1"]
+  ];
+  var extraBox = $("extra");
+  EXTRA.forEach(function (e) {
+    extraBox.insertAdjacentHTML("beforeend",
+      '<label><span><em>' + e[0] + '</em>' + e[1] + '</span><input id="f' + e[0] + '"></label>');
+  });
+
+  var CANCEL_OF = { D1: "D4", B1: "B2", B3: "B4", "51": "52", U1: "U4", J1: "J4", S1: "S2", M3: "M4", P1: "P4", SA: "SH", SC: "SI", T1: "T2" };
+  var CANCEL_CODES = ["D2", "D4", "B2", "B4", "52", "U4", "J4", "S2", "M4", "P4", "SH", "SI", "T2", "A4", "Z2"];
+
+  function cmdValue() {
+    return $("cmd").value === "*" ? $("cmdCustom").value.trim().toUpperCase() : $("cmd").value;
+  }
+  function val(n) { var el = $("f" + n); return el ? el.value.trim() : ""; }
+
+  // 37개 필드를 모두 '^' 로 이어 붙임 (각 필드 뒤에 '^')
+  function isCancel() { return $("cmd").value === "*" || CANCEL_CODES.indexOf(cmdValue()) >= 0; }
+
+  function build() {
+    var s = "", cancel = isCancel();
+    for (var i = 1; i <= 37; i++) {
+      var v = i === 1 ? cmdValue() : i === 25 ? "" : val(i);
+      if (!cancel && (i === 5 || i === 6 || i === 20)) v = "";   // 취소 정보는 취소 거래일 때만
+      s += v + "^";
+    }
+    $("req").value = s;
+  }
+
+  function syncUi() {
+    var custom = $("cmd").value === "*";
+    $("cmdCustom").classList.toggle("hidden", !custom);
+    $("cancelBox").classList.toggle("hidden", !isCancel());
+    build();
+  }
+
+  document.addEventListener("input", function (e) { if (e.target.id !== "req") syncUi(); });
+  document.addEventListener("change", function (e) { if (e.target.id !== "req") syncUi(); });
+  syncUi();
+
+  // JSONP 호출 (KICC 예제와 같이 REQ 는 encodeURI 한 값을 다시 URL 인코딩해서 전송)
+  function call(req, done) {
+    var cb = "jsonp" + Date.now();
+    var el = document.createElement("script");
+    var end = function (data) {
+      if (!window[cb]) return;
+      window[cb] = null;
+      el.parentNode && el.parentNode.removeChild(el);
+      done(data);
+    };
+    window[cb] = end;
+    el.onerror = function () { end({ SUC: "01", MSG: "EasyCardK에 연결할 수 없습니다. 실행 여부와 주소를 확인하세요." }); };
+    el.src = $("url").value.trim().replace(/\/+$/, "") + "/?callback=" + cb + "&REQ=" + encodeURIComponent(encodeURI(req));
+    document.body.appendChild(el);
+  }
+
+  var last = null;
+  var LABEL = { RS09: "승인번호", RS07: "승인일시", RQ04: "카드번호", RQ07: "금액", RS12: "발급사", RS14: "매입사", RS08: "거래고유번호", RQ02: "TID" };
+
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+
+  function show(data) {
+    last = data;
+    $("dot").className = "dot " + (/연결할 수 없습니다/.test(data.MSG || "") ? "ng" : "ok");
+    var st = $("status"), ok = data.SUC === "00" && data.RS04 === "0000";
+    if (data.SUC !== "00") { st.className = "status ng"; st.textContent = "실패 · " + (data.MSG || ""); }
+    else if (ok) { st.className = "status ok"; st.textContent = "승인 완료" + (data.RS09 ? " · 승인번호 " + data.RS09 : ""); }
+    else { st.className = "status ng"; st.textContent = "거절 · 응답코드 " + (data.RS04 || "") + (data.RS16 ? " · " + data.RS16 : ""); }
+
+    var sum = "";
+    Object.keys(LABEL).forEach(function (k) {
+      if (data[k]) sum += "<div><span>" + LABEL[k] + "</span><b>" + esc(data[k]) + "</b></div>";
+    });
+    $("summary").innerHTML = sum;
+    $("summary").classList.toggle("hidden", !sum);
+
+    var raw = "";
+    Object.keys(data).forEach(function (k) { raw += "<tr><td>" + esc(k) + "</td><td>" + esc(data[k]) + "</td></tr>"; });
+    $("raw").innerHTML = raw;
+    $("rawBox").classList.remove("hidden");
+
+    $("cancelAct").classList.toggle("hidden", !(ok && CANCEL_OF[data.RQ01]));
+  }
+
+  $("btnSend").onclick = function () {
+    var req = $("req").value.trim();
+    if (!cmdValue() && !req) return;
+    $("btnSend").disabled = true;
+    $("status").className = "status wait";
+    $("status").textContent = "처리 중 · 리더기에 카드를 넣어주세요";
+    $("summary").classList.add("hidden");
+    $("rawBox").classList.add("hidden");
+    $("cancelAct").classList.add("hidden");
+    call(req, function (data) { $("btnSend").disabled = false; show(data); });
+  };
+
+  // 승인 응답으로 취소 전문 채우기: 원승인일자 = RS07 앞 6자리, 원승인번호 = RS09
+  $("btnCancel").onclick = function () {
+    if (!last) return;
+    $("cmd").value = CANCEL_OF[last.RQ01];
+    $("f5").value = (last.RS07 || "").substring(0, 6);
+    $("f6").value = last.RS09 || "";
+    syncUi();
+    $("req").scrollIntoView({ behavior: "smooth", block: "center" });
+  };
+})();
+</script>
+</body>
+</html>
