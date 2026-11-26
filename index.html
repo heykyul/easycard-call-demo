@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<meta charset="EUC-KR">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>EasyCardK Call Demo</title>
 <style>
@@ -11,7 +11,7 @@
   }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--bg); color: var(--text);
-         font: 14px/1.5 "Pretendard", "Malgun Gothic", "¸¼Àº °íµñ", sans-serif; }
+         font: 14px/1.5 "Pretendard", "Malgun Gothic", "ë§‘ì€ ê³ ë”•", sans-serif; }
   .wrap { max-width: 960px; margin: 0 auto; padding: 32px 20px 60px; }
   header { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 20px; }
   h1 { font-size: 22px; margin: 0; letter-spacing: -0.3px; }
@@ -82,7 +82,7 @@
   .grid { grid-template-columns: repeat(2, 1fr); }
   .money { position: relative; }
   .money input { padding-right: 34px; font-size: 22px; letter-spacing: -.3px; height: 46px; }
-  .money::after { content: "¿ø"; position: absolute; right: 12px; top: 50%; transform: translateY(-50%); color: var(--sub); font-size: 14px; }
+  .money::after { content: "ì›"; position: absolute; right: 12px; top: 50%; transform: translateY(-50%); color: var(--sub); font-size: 14px; }
   textarea { background: #0f172a; color: #cbd5e1; border-color: #0f172a; border-radius: 10px; padding: 12px 14px; min-height: 84px; line-height: 1.6; }
   textarea:focus { border-color: var(--primary); }
   button.primary { width: 100%; padding: 12px; font-size: 15px; border-radius: 10px; margin-top: 12px; box-shadow: 0 4px 12px rgba(47,111,237,.25); }
@@ -107,7 +107,7 @@
       <div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg></div>
       <div>
         <h1>EasyCardK Call Demo</h1>
-        <p>À¥¿¡¼­ EasyCardK·Î ½ÂÀÎ ¿äÃ»À» º¸³»°í ÀÀ´äÀ» È®ÀÎÇÕ´Ï´Ù.</p>
+        <p>ì›¹ì—ì„œ EasyCardKë¡œ ìŠ¹ì¸ ìš”ì²­ì„ ë³´ë‚´ê³  ì‘ë‹µì„ í™•ì¸í•©ë‹ˆë‹¤.</p>
       </div>
     </div>
     <div class="url"><span class="dot" id="dot"></span>EasyCardK <input id="url" value="http://127.0.0.1:8090"></div>
@@ -115,136 +115,136 @@
 
   <div class="layout">
   <div>
-  <!-- °Å·¡ Á¤º¸ -->
+  <!-- ê±°ë˜ ì •ë³´ -->
   <section class="card">
-    <h2><span class="step">1</span>°Å·¡ Á¤º¸</h2>
+    <h2><span class="step">1</span>ê±°ë˜ ì •ë³´</h2>
     <div class="grid">
-      <label><span><em>1</em>Àü¹®±¸ºĞ</span>
+      <label><span><em>1</em>ì „ë¬¸êµ¬ë¶„</span>
         <div class="row">
           <select id="cmd">
-            <optgroup label="½Å¿ë">
-              <option value="D1">D1 ½Å¿ë½ÂÀÎ</option>
-              <option value="D2">D2 Ãë¼Ò (VAN °Å·¡ÀÏ·Ã¹øÈ£)</option>
-              <option value="D4">D4 ½Å¿ëÃë¼Ò</option>
+            <optgroup label="ì‹ ìš©">
+              <option value="D1">D1 ì‹ ìš©ìŠ¹ì¸</option>
+              <option value="D2">D2 ì·¨ì†Œ (VAN ê±°ë˜ì¼ë ¨ë²ˆí˜¸)</option>
+              <option value="D4">D4 ì‹ ìš©ì·¨ì†Œ</option>
             </optgroup>
-            <optgroup label="Çö±İ¿µ¼öÁõ">
-              <option value="B1">B1 Çö±İ½ÂÀÎ (°øÁ¦)</option>
-              <option value="B2">B2 Çö±İÃë¼Ò (°øÁ¦)</option>
-              <option value="B3">B3 Çö±İ ÀÚÁø¹ß±Ş</option>
-              <option value="B4">B4 Çö±İ ÀÚÁø¹ß±Ş Ãë¼Ò</option>
-              <option value="51">51 Çö±İ½ÂÀÎ (ºñ°øÁ¦)</option>
-              <option value="52">52 Çö±İÃë¼Ò (ºñ°øÁ¦)</option>
+            <optgroup label="í˜„ê¸ˆì˜ìˆ˜ì¦">
+              <option value="B1">B1 í˜„ê¸ˆìŠ¹ì¸ (ê³µì œ)</option>
+              <option value="B2">B2 í˜„ê¸ˆì·¨ì†Œ (ê³µì œ)</option>
+              <option value="B3">B3 í˜„ê¸ˆ ìì§„ë°œê¸‰</option>
+              <option value="B4">B4 í˜„ê¸ˆ ìì§„ë°œê¸‰ ì·¨ì†Œ</option>
+              <option value="51">51 í˜„ê¸ˆìŠ¹ì¸ (ë¹„ê³µì œ)</option>
+              <option value="52">52 í˜„ê¸ˆì·¨ì†Œ (ë¹„ê³µì œ)</option>
             </optgroup>
-            <optgroup label="Àº·Ã ¡¤ Çö±İIC ¡¤ ¼öÇ¥">
-              <option value="U1">U1 Àº·Ã½ÂÀÎ</option>
-              <option value="U4">U4 Àº·ÃÃë¼Ò</option>
-              <option value="J1">J1 Çö±İIC ½ÂÀÎ</option>
-              <option value="J4">J4 Çö±İIC Ãë¼Ò</option>
-              <option value="J9">J9 Çö±İIC ÀÜ¾×Á¶È¸</option>
-              <option value="C1">C1 ¼öÇ¥Á¶È¸</option>
+            <optgroup label="ì€ë ¨ Â· í˜„ê¸ˆIC Â· ìˆ˜í‘œ">
+              <option value="U1">U1 ì€ë ¨ìŠ¹ì¸</option>
+              <option value="U4">U4 ì€ë ¨ì·¨ì†Œ</option>
+              <option value="J1">J1 í˜„ê¸ˆIC ìŠ¹ì¸</option>
+              <option value="J4">J4 í˜„ê¸ˆIC ì·¨ì†Œ</option>
+              <option value="J9">J9 í˜„ê¸ˆIC ì”ì•¡ì¡°íšŒ</option>
+              <option value="C1">C1 ìˆ˜í‘œì¡°íšŒ</option>
             </optgroup>
-            <optgroup label="Æ÷ÀÎÆ® ¡¤ ÆäÀÌ¹é">
-              <option value="M1">M1 Æ÷ÀÎÆ®</option>
-              <option value="M2">M2 Æ÷ÀÎÆ®</option>
-              <option value="M3">M3 Æ÷ÀÎÆ® »ç¿ë</option>
-              <option value="M4">M4 Æ÷ÀÎÆ® »ç¿ëÃë¼Ò</option>
-              <option value="M5">M5 Æ÷ÀÎÆ®</option>
-              <option value="M6">M6 Æ÷ÀÎÆ®</option>
-              <option value="M8">M8 Æ÷ÀÎÆ® Á¶È¸</option>
-              <option value="P1">P1 »ï¼º ÆäÀÌ¹é »ç¿ë</option>
-              <option value="P4">P4 »ï¼º ÆäÀÌ¹é Ãë¼Ò</option>
-              <option value="P8">P8 »ï¼º ÆäÀÌ¹é Á¶È¸</option>
+            <optgroup label="í¬ì¸íŠ¸ Â· í˜ì´ë°±">
+              <option value="M1">M1 í¬ì¸íŠ¸</option>
+              <option value="M2">M2 í¬ì¸íŠ¸</option>
+              <option value="M3">M3 í¬ì¸íŠ¸ ì‚¬ìš©</option>
+              <option value="M4">M4 í¬ì¸íŠ¸ ì‚¬ìš©ì·¨ì†Œ</option>
+              <option value="M5">M5 í¬ì¸íŠ¸</option>
+              <option value="M6">M6 í¬ì¸íŠ¸</option>
+              <option value="M8">M8 í¬ì¸íŠ¸ ì¡°íšŒ</option>
+              <option value="P1">P1 ì‚¼ì„± í˜ì´ë°± ì‚¬ìš©</option>
+              <option value="P4">P4 ì‚¼ì„± í˜ì´ë°± ì·¨ì†Œ</option>
+              <option value="P8">P8 ì‚¼ì„± í˜ì´ë°± ì¡°íšŒ</option>
             </optgroup>
-            <optgroup label="¼±ºÒ">
-              <option value="S1">S1 ¼±ºÒ ±¸¸Å</option>
-              <option value="S2">S2 ¼±ºÒ ±¸¸Å Ãë¼Ò</option>
-              <option value="S8">S8 ¼±ºÒ ÀÜ¾× Á¶È¸</option>
-              <option value="S7">S7 ¼±ºÒ ÀÜ¾× È¯ºÒ</option>
-              <option value="SA">SA ¼±ºÒ ÃæÀü (Çö±İ)</option>
-              <option value="SH">SH ¼±ºÒ ÃæÀü Ãë¼Ò (Çö±İ)</option>
-              <option value="SC">SC ¼±ºÒ ÃæÀü (½Å¿ë)</option>
-              <option value="SI">SI ¼±ºÒ ÃæÀü Ãë¼Ò (½Å¿ë)</option>
+            <optgroup label="ì„ ë¶ˆ">
+              <option value="S1">S1 ì„ ë¶ˆ êµ¬ë§¤</option>
+              <option value="S2">S2 ì„ ë¶ˆ êµ¬ë§¤ ì·¨ì†Œ</option>
+              <option value="S8">S8 ì„ ë¶ˆ ì”ì•¡ ì¡°íšŒ</option>
+              <option value="S7">S7 ì„ ë¶ˆ ì”ì•¡ í™˜ë¶ˆ</option>
+              <option value="SA">SA ì„ ë¶ˆ ì¶©ì „ (í˜„ê¸ˆ)</option>
+              <option value="SH">SH ì„ ë¶ˆ ì¶©ì „ ì·¨ì†Œ (í˜„ê¸ˆ)</option>
+              <option value="SC">SC ì„ ë¶ˆ ì¶©ì „ (ì‹ ìš©)</option>
+              <option value="SI">SI ì„ ë¶ˆ ì¶©ì „ ì·¨ì†Œ (ì‹ ìš©)</option>
             </optgroup>
-            <optgroup label="°£Æí°áÁ¦ ¡¤ ÅäÅ« ¡¤ TRS ¡¤ ÀÎÁõ">
-              <option value="A4">A4 ¾Ë¸®ÆäÀÌ Ãë¼Ò</option>
-              <option value="Z2">Z2 Á¦·ÎÆäÀÌ Ãë¼Ò</option>
-              <option value="TR">TR ÅäÅ« µî·Ï</option>
-              <option value="TD">TD ÅäÅ« »èÁ¦</option>
-              <option value="T1">T1 TRS ½ÂÀÎ</option>
-              <option value="T2">T2 TRS Ãë¼Ò</option>
-              <option value="T8">T8 »çÀü¸é¼¼ ÇÑµµÁ¶È¸</option>
-              <option value="DA">DA ±¸ÀÎÁõ + ½Å¿ë½ÂÀÎ</option>
-              <option value="JB">JB »ï¼º SFC ÀÎÁõ</option>
-              <option value="A5">A5 Åë½Å»ç PASS ÀÎÁõ</option>
+            <optgroup label="ê°„í¸ê²°ì œ Â· í† í° Â· TRS Â· ì¸ì¦">
+              <option value="A4">A4 ì•Œë¦¬í˜ì´ ì·¨ì†Œ</option>
+              <option value="Z2">Z2 ì œë¡œí˜ì´ ì·¨ì†Œ</option>
+              <option value="TR">TR í† í° ë“±ë¡</option>
+              <option value="TD">TD í† í° ì‚­ì œ</option>
+              <option value="T1">T1 TRS ìŠ¹ì¸</option>
+              <option value="T2">T2 TRS ì·¨ì†Œ</option>
+              <option value="T8">T8 ì‚¬ì „ë©´ì„¸ í•œë„ì¡°íšŒ</option>
+              <option value="DA">DA êµ¬ì¸ì¦ + ì‹ ìš©ìŠ¹ì¸</option>
+              <option value="JB">JB ì‚¼ì„± SFC ì¸ì¦</option>
+              <option value="A5">A5 í†µì‹ ì‚¬ PASS ì¸ì¦</option>
             </optgroup>
-            <option value="*">Á÷Á¢ ÀÔ·Â</option>
+            <option value="*">ì§ì ‘ ì…ë ¥</option>
           </select>
-          <input id="cmdCustom" class="hidden" maxlength="2" placeholder="ÄÚµå" style="width:80px; flex:none">
+          <input id="cmdCustom" class="hidden" maxlength="2" placeholder="ì½”ë“œ" style="width:80px; flex:none">
         </div>
       </label>
-      <label><span><em>3</em>±İ¾×</span><div class="money"><input id="f3" class="amount" value="1004" inputmode="numeric"></div></label>
-      <label><span><em>4</em>ÇÒºÎ</span>
+      <label><span><em>3</em>ê¸ˆì•¡</span><div class="money"><input id="f3" class="amount" value="1004" inputmode="numeric"></div></label>
+      <label><span><em>4</em>í• ë¶€</span>
         <select id="f4">
-          <option value="00">ÀÏ½ÃºÒ</option>
-          <option value="02">2°³¿ù</option><option value="03">3°³¿ù</option><option value="04">4°³¿ù</option>
-          <option value="05">5°³¿ù</option><option value="06">6°³¿ù</option><option value="07">7°³¿ù</option>
-          <option value="08">8°³¿ù</option><option value="09">9°³¿ù</option><option value="10">10°³¿ù</option>
-          <option value="11">11°³¿ù</option><option value="12">12°³¿ù</option>
+          <option value="00">ì¼ì‹œë¶ˆ</option>
+          <option value="02">2ê°œì›”</option><option value="03">3ê°œì›”</option><option value="04">4ê°œì›”</option>
+          <option value="05">5ê°œì›”</option><option value="06">6ê°œì›”</option><option value="07">7ê°œì›”</option>
+          <option value="08">8ê°œì›”</option><option value="09">9ê°œì›”</option><option value="10">10ê°œì›”</option>
+          <option value="11">11ê°œì›”</option><option value="12">12ê°œì›”</option>
         </select>
       </label>
-      <label><span><em>13</em>ºÎ°¡¼¼</span>
+      <label><span><em>13</em>ë¶€ê°€ì„¸</span>
         <select id="f13">
-          <option value="A">ÀÚµ¿°è»ê (A)</option>
-          <option value="F">¸é¼¼ (F)</option>
-          <option value="">±âº» 10%</option>
+          <option value="A">ìë™ê³„ì‚° (A)</option>
+          <option value="F">ë©´ì„¸ (F)</option>
+          <option value="">ê¸°ë³¸ 10%</option>
         </select>
       </label>
-      <label><span><em>12</em>Å¸ÀÓ¾Æ¿ô (ÃÊ)</span><input id="f12" value="30" inputmode="numeric"></label>
-      <label><span><em>2</em>Çö±İ¿µ¼öÁõ ¿ëµµ</span>
+      <label><span><em>12</em>íƒ€ì„ì•„ì›ƒ (ì´ˆ)</span><input id="f12" value="30" inputmode="numeric"></label>
+      <label><span><em>2</em>í˜„ê¸ˆì˜ìˆ˜ì¦ ìš©ë„</span>
         <select id="f2">
           <option value="">-</option>
-          <option value="00">°³ÀÎ (00)</option>
-          <option value="01">»ç¾÷ÀÚ (01)</option>
+          <option value="00">ê°œì¸ (00)</option>
+          <option value="01">ì‚¬ì—…ì (01)</option>
         </select>
       </label>
     </div>
 
     <div id="cancelBox" class="grid hidden" style="margin-top:14px; padding-top:14px; border-top:1px dashed var(--line)">
-      <label><span><em>5</em>¿ø½ÂÀÎÀÏÀÚ (YYMMDD)</span><input id="f5" maxlength="6" inputmode="numeric"></label>
-      <label><span><em>6</em>¿ø½ÂÀÎ¹øÈ£</span><input id="f6"></label>
-      <label><span><em>20</em>°Å·¡°íÀ¯¹øÈ£</span><input id="f20" placeholder="Ä«µå ¾øÀÌ Ãë¼Ò ½Ã"></label>
+      <label><span><em>5</em>ì›ìŠ¹ì¸ì¼ì (YYMMDD)</span><input id="f5" maxlength="6" inputmode="numeric"></label>
+      <label><span><em>6</em>ì›ìŠ¹ì¸ë²ˆí˜¸</span><input id="f6"></label>
+      <label><span><em>20</em>ê±°ë˜ê³ ìœ ë²ˆí˜¸</span><input id="f20" placeholder="ì¹´ë“œ ì—†ì´ ì·¨ì†Œ ì‹œ"></label>
     </div>
   </section>
 
-  <!-- »ó¼¼ ÇÊµå -->
+  <!-- ìƒì„¸ í•„ë“œ -->
   <section class="card">
     <details>
-      <summary>»ó¼¼ ÇÊµå <span style="color:#a0a6b0">¡¤ ÇÊ¿äÇÒ ¶§¸¸ ÀÔ·Â</span></summary>
+      <summary>ìƒì„¸ í•„ë“œ <span style="color:#a0a6b0">Â· í•„ìš”í•  ë•Œë§Œ ì…ë ¥</span></summary>
       <div class="grid wide" id="extra"></div>
     </details>
   </section>
 
   </div>
   <div class="side">
-  <!-- ¿äÃ»Àü¹® -->
+  <!-- ìš”ì²­ì „ë¬¸ -->
   <section class="card">
-    <h2><span class="step">2</span>¿äÃ»Àü¹®</h2>
+    <h2><span class="step">2</span>ìš”ì²­ì „ë¬¸</h2>
     <textarea id="req" spellcheck="false"></textarea>
-    <p class="hint">ÀÔ·Â°ªÀ» ¹Ù²Ù¸é ÀÚµ¿À¸·Î ¸¸µé¾îÁö¸ç, Á÷Á¢ °íÄ£ ³»¿ë ±×´ë·Î º¸³¾ ¼öµµ ÀÖ½À´Ï´Ù.</p>
-    <button id="btnSend" class="primary">¿äÃ» º¸³»±â</button>
+    <p class="hint">ì…ë ¥ê°’ì„ ë°”ê¾¸ë©´ ìë™ìœ¼ë¡œ ë§Œë“¤ì–´ì§€ë©°, ì§ì ‘ ê³ ì¹œ ë‚´ìš© ê·¸ëŒ€ë¡œ ë³´ë‚¼ ìˆ˜ë„ ìˆìŠµë‹ˆë‹¤.</p>
+    <button id="btnSend" class="primary">ìš”ì²­ ë³´ë‚´ê¸°</button>
   </section>
 
-  <!-- ÀÀ´ä -->
+  <!-- ì‘ë‹µ -->
   <section class="card">
-    <h2><span class="step">3</span>ÀÀ´ä</h2>
-    <div id="status" class="status idle">¾ÆÁ÷ ¿äÃ»ÇÏÁö ¾Ê¾Ò½À´Ï´Ù.</div>
+    <h2><span class="step">3</span>ì‘ë‹µ</h2>
+    <div id="status" class="status idle">ì•„ì§ ìš”ì²­í•˜ì§€ ì•Šì•˜ìŠµë‹ˆë‹¤.</div>
     <div id="summary" class="summary hidden"></div>
     <div class="actions hidden" id="cancelAct">
-      <span class="grow">ÀÀ´ä°ªÀ¸·Î Ãë¼Ò Àü¹®À» Ã¤¿ó´Ï´Ù.</span>
-      <button id="btnCancel">ÀÌ °Å·¡ Ãë¼Ò ÁØºñ</button>
+      <span class="grow">ì‘ë‹µê°’ìœ¼ë¡œ ì·¨ì†Œ ì „ë¬¸ì„ ì±„ì›ë‹ˆë‹¤.</span>
+      <button id="btnCancel">ì´ ê±°ë˜ ì·¨ì†Œ ì¤€ë¹„</button>
     </div>
     <details id="rawBox" class="hidden" style="margin-top:14px">
-      <summary>ÀüÃ¼ ÀÀ´ä</summary>
+      <summary>ì „ì²´ ì‘ë‹µ</summary>
       <table id="raw"></table>
     </details>
   </section>
@@ -258,14 +258,14 @@
   "use strict";
   var $ = function (id) { return document.getElementById(id); };
 
-  // »ó¼¼ ÇÊµå (2~6, 12, 13, 20 Àº À§ÂÊ È­¸é¿¡¼­ ÀÔ·Â, 25 ¼­¸íÀº »ç¿ëÇÏÁö ¾ÊÀ½)
+  // ìƒì„¸ í•„ë“œ (2~6, 12, 13, 20 ì€ ìœ„ìª½ í™”ë©´ì—ì„œ ì…ë ¥, 25 ì„œëª…ì€ ì‚¬ìš©í•˜ì§€ ì•ŠìŒ)
   var EXTRA = [
-    [7, "»óÇ°ÄÚµå"], [8, "ÀÓ½ÃÆÇ¸Å¹øÈ£"], [9, "À¥Àü¼Û¸Ş½ÃÁö"], [10, "ÀÌÁöÄ«µå¿É¼Ç"], [11, "TID"],
-    [14, "Ãß°¡ÇÊµå"], [15, "¼ö½ÅÇÚµé°ª"], [16, "´Ü¸»±â±¸ºĞ"], [17, "ÇÒÀÎ/Àû¸³±¸ºĞ"], [18, "ºñ¹Ğ¹øÈ£"],
-    [19, "°Å·¡È®Àå¿É¼Ç"], [21, "µ¿±ÛFlag"], [22, "¹ÙÄÚµå"], [23, "ºÀ»ç·á"], [24, "¹®ÀÚ¼Â"],
-    [26, "VAN"], [27, "Ä«µå¹øÈ£"], [28, "À¯È¿±â°£"], [29, "½ÂÀÎ¹æ¹ı±¸ºĞ"], [30, "È­¸éÇ¥½Ã"],
-    [31, "º¸³Ê½º½ÂÀÎ¹øÈ£"], [32, "Á¤À¯"], [33, "ÅäÅ«"], [34, "È­¸é¹®±¸"], [35, "º¸³Ê½ºWCC"],
-    [36, "º¸³Ê½º¹øÈ£"], [37, "µ¿±Û·Î±×¿Â1"]
+    [7, "ìƒí’ˆì½”ë“œ"], [8, "ì„ì‹œíŒë§¤ë²ˆí˜¸"], [9, "ì›¹ì „ì†¡ë©”ì‹œì§€"], [10, "ì´ì§€ì¹´ë“œì˜µì…˜"], [11, "TID"],
+    [14, "ì¶”ê°€í•„ë“œ"], [15, "ìˆ˜ì‹ í•¸ë“¤ê°’"], [16, "ë‹¨ë§ê¸°êµ¬ë¶„"], [17, "í• ì¸/ì ë¦½êµ¬ë¶„"], [18, "ë¹„ë°€ë²ˆí˜¸"],
+    [19, "ê±°ë˜í™•ì¥ì˜µì…˜"], [21, "ë™ê¸€Flag"], [22, "ë°”ì½”ë“œ"], [23, "ë´‰ì‚¬ë£Œ"], [24, "ë¬¸ìì…‹"],
+    [26, "VAN"], [27, "ì¹´ë“œë²ˆí˜¸"], [28, "ìœ íš¨ê¸°ê°„"], [29, "ìŠ¹ì¸ë°©ë²•êµ¬ë¶„"], [30, "í™”ë©´í‘œì‹œ"],
+    [31, "ë³´ë„ˆìŠ¤ìŠ¹ì¸ë²ˆí˜¸"], [32, "ì •ìœ "], [33, "í† í°"], [34, "í™”ë©´ë¬¸êµ¬"], [35, "ë³´ë„ˆìŠ¤WCC"],
+    [36, "ë³´ë„ˆìŠ¤ë²ˆí˜¸"], [37, "ë™ê¸€ë¡œê·¸ì˜¨1"]
   ];
   var extraBox = $("extra");
   EXTRA.forEach(function (e) {
@@ -281,14 +281,14 @@
   }
   function val(n) { var el = $("f" + n); return el ? el.value.trim() : ""; }
 
-  // 37°³ ÇÊµå¸¦ ¸ğµÎ '^' ·Î ÀÌ¾î ºÙÀÓ (°¢ ÇÊµå µÚ¿¡ '^')
+  // 37ê°œ í•„ë“œë¥¼ ëª¨ë‘ '^' ë¡œ ì´ì–´ ë¶™ì„ (ê° í•„ë“œ ë’¤ì— '^')
   function isCancel() { return $("cmd").value === "*" || CANCEL_CODES.indexOf(cmdValue()) >= 0; }
 
   function build() {
     var s = "", cancel = isCancel();
     for (var i = 1; i <= 37; i++) {
       var v = i === 1 ? cmdValue() : i === 25 ? "" : val(i);
-      if (!cancel && (i === 5 || i === 6 || i === 20)) v = "";   // Ãë¼Ò Á¤º¸´Â Ãë¼Ò °Å·¡ÀÏ ¶§¸¸
+      if (!cancel && (i === 5 || i === 6 || i === 20)) v = "";   // ì·¨ì†Œ ì •ë³´ëŠ” ì·¨ì†Œ ê±°ë˜ì¼ ë•Œë§Œ
       s += v + "^";
     }
     $("req").value = s;
@@ -305,7 +305,7 @@
   document.addEventListener("change", function (e) { if (e.target.id !== "req") syncUi(); });
   syncUi();
 
-  // JSONP È£Ãâ (KICC ¿¹Á¦¿Í °°ÀÌ REQ ´Â encodeURI ÇÑ °ªÀ» ´Ù½Ã URL ÀÎÄÚµùÇØ¼­ Àü¼Û)
+  // JSONP í˜¸ì¶œ (KICC ì˜ˆì œì™€ ê°™ì´ REQ ëŠ” encodeURI í•œ ê°’ì„ ë‹¤ì‹œ URL ì¸ì½”ë”©í•´ì„œ ì „ì†¡)
   function call(req, done) {
     var cb = "jsonp" + Date.now();
     var el = document.createElement("script");
@@ -316,23 +316,23 @@
       done(data);
     };
     window[cb] = end;
-    el.onerror = function () { end({ SUC: "01", MSG: "EasyCardK¿¡ ¿¬°áÇÒ ¼ö ¾ø½À´Ï´Ù. ½ÇÇà ¿©ºÎ¿Í ÁÖ¼Ò¸¦ È®ÀÎÇÏ¼¼¿ä." }); };
+    el.onerror = function () { end({ SUC: "01", MSG: "EasyCardKì— ì—°ê²°í•  ìˆ˜ ì—†ìŠµë‹ˆë‹¤. ì‹¤í–‰ ì—¬ë¶€ì™€ ì£¼ì†Œë¥¼ í™•ì¸í•˜ì„¸ìš”." }); };
     el.src = $("url").value.trim().replace(/\/+$/, "") + "/?callback=" + cb + "&REQ=" + encodeURIComponent(encodeURI(req));
     document.body.appendChild(el);
   }
 
   var last = null;
-  var LABEL = { RS09: "½ÂÀÎ¹øÈ£", RS07: "½ÂÀÎÀÏ½Ã", RQ04: "Ä«µå¹øÈ£", RQ07: "±İ¾×", RS12: "¹ß±Ş»ç", RS14: "¸ÅÀÔ»ç", RS08: "°Å·¡°íÀ¯¹øÈ£", RQ02: "TID" };
+  var LABEL = { RS09: "ìŠ¹ì¸ë²ˆí˜¸", RS07: "ìŠ¹ì¸ì¼ì‹œ", RQ04: "ì¹´ë“œë²ˆí˜¸", RQ07: "ê¸ˆì•¡", RS12: "ë°œê¸‰ì‚¬", RS14: "ë§¤ì…ì‚¬", RS08: "ê±°ë˜ê³ ìœ ë²ˆí˜¸", RQ02: "TID" };
 
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
 
   function show(data) {
     last = data;
-    $("dot").className = "dot " + (/¿¬°áÇÒ ¼ö ¾ø½À´Ï´Ù/.test(data.MSG || "") ? "ng" : "ok");
+    $("dot").className = "dot " + (/ì—°ê²°í•  ìˆ˜ ì—†ìŠµë‹ˆë‹¤/.test(data.MSG || "") ? "ng" : "ok");
     var st = $("status"), ok = data.SUC === "00" && data.RS04 === "0000";
-    if (data.SUC !== "00") { st.className = "status ng"; st.textContent = "½ÇÆĞ ¡¤ " + (data.MSG || ""); }
-    else if (ok) { st.className = "status ok"; st.textContent = "½ÂÀÎ ¿Ï·á" + (data.RS09 ? " ¡¤ ½ÂÀÎ¹øÈ£ " + data.RS09 : ""); }
-    else { st.className = "status ng"; st.textContent = "°ÅÀı ¡¤ ÀÀ´äÄÚµå " + (data.RS04 || "") + (data.RS16 ? " ¡¤ " + data.RS16 : ""); }
+    if (data.SUC !== "00") { st.className = "status ng"; st.textContent = "ì‹¤íŒ¨ Â· " + (data.MSG || ""); }
+    else if (ok) { st.className = "status ok"; st.textContent = "ìŠ¹ì¸ ì™„ë£Œ" + (data.RS09 ? " Â· ìŠ¹ì¸ë²ˆí˜¸ " + data.RS09 : ""); }
+    else { st.className = "status ng"; st.textContent = "ê±°ì ˆ Â· ì‘ë‹µì½”ë“œ " + (data.RS04 || "") + (data.RS16 ? " Â· " + data.RS16 : ""); }
 
     var sum = "";
     Object.keys(LABEL).forEach(function (k) {
@@ -354,14 +354,14 @@
     if (!cmdValue() && !req) return;
     $("btnSend").disabled = true;
     $("status").className = "status wait";
-    $("status").textContent = "Ã³¸® Áß ¡¤ ¸®´õ±â¿¡ Ä«µå¸¦ ³Ö¾îÁÖ¼¼¿ä";
+    $("status").textContent = "ì²˜ë¦¬ ì¤‘ Â· ë¦¬ë”ê¸°ì— ì¹´ë“œë¥¼ ë„£ì–´ì£¼ì„¸ìš”";
     $("summary").classList.add("hidden");
     $("rawBox").classList.add("hidden");
     $("cancelAct").classList.add("hidden");
     call(req, function (data) { $("btnSend").disabled = false; show(data); });
   };
 
-  // ½ÂÀÎ ÀÀ´äÀ¸·Î Ãë¼Ò Àü¹® Ã¤¿ì±â: ¿ø½ÂÀÎÀÏÀÚ = RS07 ¾Õ 6ÀÚ¸®, ¿ø½ÂÀÎ¹øÈ£ = RS09
+  // ìŠ¹ì¸ ì‘ë‹µìœ¼ë¡œ ì·¨ì†Œ ì „ë¬¸ ì±„ìš°ê¸°: ì›ìŠ¹ì¸ì¼ì = RS07 ì• 6ìë¦¬, ì›ìŠ¹ì¸ë²ˆí˜¸ = RS09
   $("btnCancel").onclick = function () {
     if (!last) return;
     $("cmd").value = CANCEL_OF[last.RQ01];
